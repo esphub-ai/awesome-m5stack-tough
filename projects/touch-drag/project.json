@@ -1,0 +1,10 @@
+{
+  "id": "2a640ec5-fb8f-4f4a-b7b5-177649736193",
+  "name": "Tough Touch Drag",
+  "description": "Drag colored boxes on the touchscreen. Edit the touch handlers and drawing code to build an interactive interface.",
+  "boards": [
+    "m5stack/tough",
+    "m5stack/toughc5"
+  ],
+  "upstream": "https://github.com/m5stack/M5Unified/blob/96576a14247ddc935149145aa6b51943464120f1/examples/Basic/Touch/DragDrop/DragDrop.ino"
+}
