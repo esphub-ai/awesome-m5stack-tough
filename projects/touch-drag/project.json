@@ -6,5 +6,9 @@
     "m5stack/tough",
     "m5stack/toughc5"
   ],
-  "upstream": "https://github.com/m5stack/M5Unified/blob/96576a14247ddc935149145aa6b51943464120f1/examples/Basic/Touch/DragDrop/DragDrop.ino"
+  "upstream": "https://github.com/m5stack/M5Unified/blob/96576a14247ddc935149145aa6b51943464120f1/examples/Basic/Touch/DragDrop/DragDrop.ino",
+  "tags": [
+    "example"
+  ],
+  "author_id": "m5stack"
 }
