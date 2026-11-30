@@ -9,12 +9,12 @@ EspHub projects and firmware examples for the **M5Stack Tough** series (`m5stack
 | `m5stack/tough` | M5Stack Tough | `esp32` | 16 MB (Quad) | `8` |
 | `m5stack/toughc5` | M5Stack ToughC5 | `esp32c5` | 16 MB (Quad) | `33` |
 
-## Projects
+## Projects (0)
+
+No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
-| `bar-graph` | Tough Bar Graph | `m5stack/tough`, `m5stack/toughc5` | `662937b3-d323-438e-b8f1-3c74fb409e85` |
-| `touch-drag` | Tough Touch Drag | `m5stack/tough`, `m5stack/toughc5` | `2a640ec5-fb8f-4f4a-b7b5-177649736193` |
 
 ## Local Validation & Build
 
