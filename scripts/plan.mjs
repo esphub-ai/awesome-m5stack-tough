@@ -190,6 +190,9 @@ function detectChangedFiles(eventName, baseSha, headSha) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { sdk, projects } = await validateRepo();
+  if (projects.length === 0) {
+    console.log("::notice::projects/ is empty; the build matrix is empty and build/publish jobs are skipped");
+  }
   const eventName = process.env.GITHUB_EVENT_NAME || "push";
   const refType = process.env.GITHUB_REF_TYPE || "branch";
   const refName = process.env.GITHUB_REF_NAME || "main";

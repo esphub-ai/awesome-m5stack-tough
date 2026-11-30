@@ -254,12 +254,18 @@ export async function loadProject(slug, { root = repoRoot, allowMissingId = fals
 
 export async function validateRepo({ root = repoRoot, allowMissingId = false } = {}) {
   const sdk = await loadSdkVersion(root);
-  const entries = await readdir(join(root, "projects"), { withFileTypes: true });
+  // An empty (or absent) projects/ directory is valid: the repository is kept
+  // ready for native ESP-IDF projects and simply has nothing to build yet.
+  let entries = [];
+  try {
+    entries = await readdir(join(root, "projects"), { withFileTypes: true });
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
   const slugs = entries
     .filter((entry) => entry.isDirectory() && entry.name !== "common")
     .map((entry) => entry.name)
     .sort();
-  if (slugs.length === 0) throw Error("No projects found under projects/");
 
   const projects = [];
   const seenIds = new Set();
@@ -279,7 +285,11 @@ export async function validateRepo({ root = repoRoot, allowMissingId = false } =
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const allowMissingId = process.argv.includes("--allow-missing-id");
   const { sdk, projects } = await validateRepo({ allowMissingId });
-  console.log(
-    `Validated ${projects.length} projects (sdk ${sdk.tag}): ${projects.map((p) => p.slug).join(", ")}`,
-  );
+  if (projects.length === 0) {
+    console.log(`Validated 0 projects (sdk ${sdk.tag}): projects/ is empty`);
+  } else {
+    console.log(
+      `Validated ${projects.length} projects (sdk ${sdk.tag}): ${projects.map((p) => p.slug).join(", ")}`,
+    );
+  }
 }
