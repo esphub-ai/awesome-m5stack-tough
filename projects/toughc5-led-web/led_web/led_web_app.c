@@ -433,7 +433,7 @@ esp_err_t led_web_start(const led_web_board_t *board)
         ESP_LOGE(TAG, "Screen setup failed: %s", esp_err_to_name(err));
         return err;
     }
-    if (xTaskCreate(ui_task, "led_ui", 6144, NULL, 4, NULL) != pdPASS) return ESP_ERR_NO_MEM;
+    if (xTaskCreate(ui_task, "led_ui", 8192, NULL, 4, NULL) != pdPASS) return ESP_ERR_NO_MEM;
 
     err = eh_cmd_register("led", "Lamp: led [status|next|effect|color|brightness]", cmd_led);
     if (err != ESP_OK) ESP_LOGW(TAG, "led command not registered: %s", esp_err_to_name(err));
