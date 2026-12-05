@@ -50,8 +50,8 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  // No native ESP-IDF projects yet; Arduino ports are intentionally not carried.
-  const expectedSlugs = [];
+  // Arduino ports are intentionally not carried.
+  const expectedSlugs = ["toughc5-led-web"];
   assert.deepEqual(
     projects.map((p) => p.slug),
     expectedSlugs,
