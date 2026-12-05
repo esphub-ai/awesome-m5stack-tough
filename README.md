@@ -9,12 +9,17 @@ EspHub projects and firmware examples for the **M5Stack Tough** series (`m5stack
 | `m5stack/tough` | M5Stack Tough | `esp32` | 16 MB (Quad) | `8` |
 | `m5stack/toughc5` | M5Stack ToughC5 | `esp32c5` | 16 MB (Quad) | `33` |
 
-## Projects (0)
+## Projects (1)
 
-No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
+Arduino and UiFlow example ports are not carried in this repository. Projects here are native ESP-IDF apps: upstream ports pull their code through FetchContent with minimal patches.
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
+| [`toughc5-led-web`](projects/toughc5-led-web) | ToughC5 LED Web | `m5stack/toughc5` | `45acdf2e-30d4-44fc-9d4f-95105f56a07b` |
+
+### Official factory firmware
+
+The ToughC5 factory firmware linked from the [ToughC5 documentation](https://docs.m5stack.com/en/core/ToughC5) is [m5stack/M5Tools](https://github.com/m5stack/M5Tools/tree/2d9b8b2edcfe554c36b930f682140fe2c033c468) (MIT, PlatformIO environment `m5tools_tough_c5`). It is an Arduino project, so it is not carried here; `toughc5-led-web` is this repository's ToughC5 demo.
 
 ## Local Validation & Build
 
